@@ -50,7 +50,7 @@ You can also double-click `index.html`.
 
 ## Adding or changing recipes
 
-`build_recipes.py` builds recipe "families" (stir-fries, tacos, pastas...). Each family pairs a cooking style with proteins that suit it, so every recipe gets its own ingredient list and steps. Recipes that already exist in `index.html` are skipped by name.
+`build_recipes.py` builds recipe "families" (stir-fries, tacos, pastas...). Each family pairs a cooking style with proteins that suit it, so every recipe gets its own ingredient list and steps. Recipes that already exist in `app.js` are skipped by name.
 
 To rebuild after you change the script (Python 3, no extra packages):
 
@@ -71,4 +71,4 @@ Each recipe entry has this format:
 - `serves` is the number of servings
 - `ingredients` and `steps` are lists of strings
 
-To add a one-off recipe, add an entry to the `CLASSIC` list near the bottom of `build_recipes.py`, then run the script again. Recipes hand-written in `app.js` are skipped by name.
+To add a one-off recipe, add an entry to the `CLASSIC` list near the bottom of `build_recipes.py`, then run the script again.
