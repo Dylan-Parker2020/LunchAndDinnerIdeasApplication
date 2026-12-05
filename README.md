@@ -35,9 +35,18 @@ You can also double-click `index.html`.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The whole app: layout, styles, logic and the hand-written core recipes. |
+| `index.html` | The page layout and the security policy. |
+| `styles.css` | All styling. |
+| `app.js` | App logic and the hand-written core recipes. |
 | `recipes.js` | Extra recipes that load into the app as `window.MORE`. This file is generated, so don't edit it by hand. |
 | `build_recipes.py` | The Python script that generates `recipes.js`. |
+
+## Security
+
+- A strict Content-Security-Policy only allows scripts and styles from the site itself, plus Google Fonts. No inline scripts or styles are used, so injected code can't run.
+- Everything placed into the page is HTML-escaped, including search terms and recipe text.
+- Data read back from local storage is validated (recipe IDs must be real, search terms are strings with limited length and count), so tampered or corrupted storage can't break the page or inject markup.
+- The app has no server, no accounts, no forms and no network requests apart from loading fonts. Saved data never leaves the browser.
 
 ## Adding or changing recipes
 
@@ -62,4 +71,4 @@ Each recipe entry has this format:
 - `serves` is the number of servings
 - `ingredients` and `steps` are lists of strings
 
-To add a one-off recipe, add an entry to the `CLASSIC` list near the bottom of `build_recipes.py`, then run the script again.
+To add a one-off recipe, add an entry to the `CLASSIC` list near the bottom of `build_recipes.py`, then run the script again. Recipes hand-written in `app.js` are skipped by name.

@@ -1,0 +1,95 @@
+/* VOICE everyday, warm and appetising, kitchen-counter practical
+   IDEA a recipe card pulled from a box: tabbed index card with ruled ingredient list and numbered method
+   PICTURE the live recipe card itself, large, under a tomato-red band with the dice and search controls
+   COLOUR white ground, tomato #d8432b band, basil #2f6b34 support, mustard #f2b632 accent
+   TYPE DM Serif Display for dish names + Figtree for everything else
+   LAYOUT laptop: band with title and controls, card below with ingredients left, method right; phone: one column, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17120f);--ink:light-dark(#1d1a17,#f4ede6);--mute:light-dark(#6b625a,#b5aaa0);--tom:light-dark(#d8432b,#a8321f);--tomd:light-dark(#b53520,#7f2416);--basil:light-dark(#2f6b34,#7cc283);--mus:#f2b632;--card:light-dark(#ffffff,#221b17);--line:light-dark(#eadfd6,#3a302a);--soft:light-dark(#fbf3ee,#2a211c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--tom);color:#fff;padding-bottom:84px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,50px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 22px;opacity:.92;max-width:60ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--tomd);border-color:#fff}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--tomd);border-radius:999px;padding:4px}
+.seg button{font:600 15px Figtree,sans-serif;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mus);color:#1d1a17}
+.go{font:800 17px Figtree,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--mus);color:#1d1a17;cursor:pointer;display:inline-flex;align-items:center;gap:10px;box-shadow:0 3px 0 #b8851a}
+.go:active{transform:translateY(2px);box-shadow:0 1px 0 #b8851a}
+.go svg{width:24px;height:24px}
+.search{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.box{flex:1 1 320px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border-radius:12px;padding:6px 8px;min-height:52px}
+.box input{flex:1 1 160px;border:0;outline:0;font:16px Figtree,sans-serif;padding:8px 6px;background:transparent;color:#1d1a17}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--basil);color:#fff;border-radius:999px;padding:4px 4px 4px 12px;font-weight:600;font-size:15px}
+:root[data-theme=dark] .chip{color:#10210f}
+.chip button{border:0;background:rgba(0,0,0,.18);color:inherit;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.opt{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;min-height:44px}
+.opt input{width:20px;height:20px;accent-color:var(--mus)}
+.opt select{font:600 16px Figtree,sans-serif;min-height:44px;border:0;border-radius:10px;padding:0 10px;background:#fff;color:#1d1a17;cursor:pointer}
+.hint{font-size:14px;opacity:.9;margin:10px 0 0}
+.hint button{font:600 14px Figtree,sans-serif;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:5px 12px;margin:4px 4px 0 0;cursor:pointer;min-height:32px}
+main{margin-top:-64px;padding-top:0}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line),0 14px 40px rgba(60,20,10,.14);border:1px solid var(--line);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--tom) 0 18px,var(--mus) 18px 36px,var(--basil) 36px 54px)}
+.head{padding:30px clamp(18px,3vw,36px) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;border-bottom:2px dashed var(--line)}
+.kind{display:inline-block;font-weight:800;font-size:14px;color:var(--tomd);background:var(--soft);border-radius:6px;padding:2px 10px;margin-bottom:8px}
+:root[data-theme=dark] .kind{color:#ffb4a5}
+h2{font:400 clamp(30px,4.2vw,46px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.blurb{margin:0;color:var(--mute);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-weight:600}
+.facts span{white-space:nowrap}
+.facts b{color:var(--tomd);font-weight:800}
+:root[data-theme=dark] .facts b{color:#ffb4a5}
+.save{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:600 15px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.save[aria-pressed=true]{background:var(--tom);border-color:var(--tom);color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.ing{padding:22px clamp(18px,3vw,36px) 30px;background:var(--soft)}
+.meth{padding:22px clamp(18px,3vw,36px) 30px}
+h3{font:800 19px Figtree,sans-serif;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h3 small{font-weight:600;font-size:14px;color:var(--mute)}
+.ing ul{list-style:none;margin:0;padding:0}
+.ing li{border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.ing input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--basil)}
+.ing input:checked+span{text-decoration:line-through;color:var(--mute)}
+.ing .hit{background:color-mix(in srgb,var(--mus) 45%,transparent);border-radius:4px;padding:0 3px}
+.meth ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.meth li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:0 0 16px}
+.meth li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--basil);color:#fff;font-weight:800;display:grid;place-items:center}
+:root[data-theme=dark] .meth li::before{color:#10210f}
+.meth li p{margin:5px 0 0}
+.tip{margin:6px 0 0;padding:12px 14px;border-left:4px solid var(--mus);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.res{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.res:hover{border-color:var(--tom)}
+.res[aria-current=true]{border-color:var(--tom);box-shadow:inset 0 0 0 1px var(--tom)}
+.res strong{font:400 22px/1.15 "DM Serif Display",Georgia,serif}
+.res .m{font-size:14px;color:var(--mute)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--basil)}
+.res .need{font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px);margin-bottom:22px;box-shadow:0 14px 40px rgba(60,20,10,.12)}
+.lh{font:800 19px Figtree,sans-serif;margin:0 0 12px}
+.sec{max-width:1180px;margin:0 auto}
+.sec h4{font:800 19px Figtree,sans-serif;margin:30px 0 12px}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.recent{display:flex;flex-wrap:wrap;gap:8px}
+.recent button{font:600 15px Figtree,sans-serif;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;padding-bottom:40px}
+@keyframes deal{from{transform:translateY(14px) rotate(-.6deg);opacity:.2}to{transform:none;opacity:1}}
+.deal{animation:deal .35s ease-out}
+@media(prefers-reduced-motion:reduce){.deal{animation:none}}
+@media(max-width:720px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.go{width:100%;justify-content:center}.seg{width:100%}.seg button{flex:1}.top{padding-bottom:76px}}
+.mt14{margin-top:14px}
+.pt0{padding-top:0}
